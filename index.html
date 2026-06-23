@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INNOVACIONES DE MAR | Intelligence Report — Atún Premium · Junio 2026</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --k-blue-deep: #0a1f33;
+            --k-blue-ocean: #0c4a6e;
+            --k-blue-americas: #1e40af;
+            --k-blue-mid: #0284c7;
+            --k-cyan: #06b6d4;
+            --k-aqua: #22d3ee;
+            --k-teal: #14b8a6;
+            --k-white: #ffffff;
+            --k-gray: #64748b;
+            --k-border: #e2e8f0;
+            --k-green: #10b981;
+            --k-orange: #f59e0b;
+            --k-red: #ef4444;
+            --k-gold: #ca8a04;
+            --k-coral: #fb7185;
+        }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f4f9fc; color: var(--k-blue-deep); margin: 0; padding: 0; overflow-x: hidden; }
+
+        .hero {
+            height: 520px;
+            background: linear-gradient(135deg, rgba(10,31,51,0.82) 0%, rgba(12,74,110,0.78) 60%, rgba(20,184,166,0.35) 100%),
+                        url('https://images.unsplash.com/photo-1505228395891-9a51e7e86bf6?auto=format&fit=crop&w=1800&q=80') center/cover;
+            display: flex; align-items: center; justify-content: center; text-align: center; color: white;
+            border-bottom: 4px solid var(--k-aqua);
+            position: relative;
+        }
+        .hero::after {
+            content:'';
+            position:absolute; left:0; right:0; bottom:0; height:80px;
+            background: linear-gradient(180deg, transparent, rgba(244,249,252,1));
+        }
+        .hero-content { position:relative; z-index:2; }
+        .hero h1 { font-size: 4.8rem; font-weight: 800; margin: 0; letter-spacing: -2px; line-height: 1; }
+        .hero h1 span { color: var(--k-aqua); font-weight: 800; }
+        .hero p { font-size: 1.05rem; text-transform: uppercase; letter-spacing: 10px; margin-top: 28px; font-weight: 600; color: var(--k-aqua); }
+        .hero .badge { display: inline-block; background: rgba(34,211,238,0.18); border: 1px solid var(--k-aqua); border-radius: 30px; padding: 8px 24px; font-size: 0.85rem; margin-top: 22px; letter-spacing: 3px; }
+        .hero .badge-pdv { display: inline-block; background: rgba(20,184,166,0.25); border: 1px solid var(--k-teal); border-radius: 30px; padding: 8px 24px; font-size: 0.85rem; margin-top: 10px; letter-spacing: 3px; color: #ccfbf1; margin-left: 8px; }
+
+        .container { max-width: 1350px; margin: -80px auto 0; padding: 0 20px; position: relative; z-index: 3; }
+
+        .research-grid {
+            background: var(--k-white); padding: 50px; border-radius: 35px;
+            box-shadow: 0 25px 50px -12px rgba(8,47,73,0.12); margin-bottom: 45px;
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; border: 1px solid var(--k-border);
+        }
+        .res-item { display: flex; gap: 22px; }
+        .res-item i { font-size: 1.7rem; color: var(--k-blue-ocean); background: #ecfeff; padding: 20px; border-radius: 18px; flex-shrink: 0; }
+        .res-item i.teal { color: var(--k-teal); background: #f0fdfa; }
+        .res-item i.gold { color: var(--k-gold); background: #fefce8; }
+        .res-item i.coral { color: var(--k-coral); background: #fff1f2; }
+        .res-item h4 { margin: 0 0 10px; color: var(--k-blue-deep); text-transform: uppercase; font-size: 0.95rem; font-weight: 800; letter-spacing: .5px; }
+        .res-item p { margin: 0; font-size: 0.95rem; line-height: 1.7; color: var(--k-gray); }
+
+        .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-bottom: 22px; }
+        .kpi-card { background: var(--k-white); padding: 30px; border-radius: 22px; border: 1px solid var(--k-border); text-align: center; transition: 0.3s; }
+        .kpi-card:hover { transform: translateY(-5px); border-color: var(--k-cyan); box-shadow: 0 18px 35px rgba(8,47,73,0.10); }
+        .kpi-card i { font-size: 1.4rem; color: var(--k-blue-ocean); margin-bottom: 12px; }
+        .kpi-card h3 { font-size: 2.6rem; margin: 4px 0; color: var(--k-blue-ocean); font-weight: 800; letter-spacing:-1px; }
+        .kpi-card p { font-size: 0.78rem; font-weight: 800; color: var(--k-gray); text-transform: uppercase; letter-spacing: 2px; }
+        .kpi-reason { font-size: 0.83rem; color: var(--k-gray); margin-top: 10px; font-style: italic; border-top: 1px solid var(--k-border); padding-top: 10px; line-height: 1.55; }
+        .kpi-card.alert { border-color: var(--k-orange); }
+        .kpi-card.alert h3, .kpi-card.alert i { color: var(--k-orange); }
+        .kpi-card.positive { border-color: var(--k-green); }
+        .kpi-card.positive h3, .kpi-card.positive i { color: var(--k-green); }
+        .kpi-card.teal { border-color: var(--k-teal); }
+        .kpi-card.teal h3, .kpi-card.teal i { color: var(--k-teal); }
+        .kpi-card.coral { border-color: var(--k-coral); }
+        .kpi-card.coral h3, .kpi-card.coral i { color: var(--k-coral); }
+
+        .chart-box { background: var(--k-white); padding: 38px; border-radius: 26px; border: 1px solid var(--k-border); width: 100%; box-sizing: border-box; margin-bottom: 38px; box-shadow: 0 8px 16px rgba(8,47,73,0.04); }
+        .chart-container { height: 430px; width: 100%; position: relative; }
+        .chart-container-tall { height: 500px; width: 100%; position: relative; }
+        .chart-container-sm { height: 360px; width: 100%; position: relative; }
+        .chart-split { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 38px; }
+        .chart-split-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-bottom: 38px; }
+
+        .table-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 38px; }
+        .table-wrapper-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px; margin-bottom: 38px; }
+        .table-container { background: white; padding: 28px; border-radius: 22px; border: 1px solid var(--k-border); }
+        .table-container h3 { margin-top:0; font-size: 1.1rem; color: var(--k-blue-deep); }
+        .table-data { width: 100%; border-collapse: collapse; }
+        .table-data th { text-align: left; padding: 11px; color: var(--k-blue-ocean); border-bottom: 2px solid var(--k-border); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1px; }
+        .table-data td { padding: 11px; border-bottom: 1px solid var(--k-border); font-size: 0.88rem; font-weight: 600; }
+        .table-data tr:last-child td { border-bottom: none; font-weight: 800; color: var(--k-blue-ocean); background: #f0f9ff; }
+        .badge-pill { display: inline-block; padding: 3px 11px; border-radius: 30px; font-size: 0.75rem; font-weight: 700; }
+        .badge-blue { background: #dbeafe; color: #1e40af; }
+        .badge-green { background: #d1fae5; color: #065f46; }
+        .badge-orange { background: #fef3c7; color: #92400e; }
+        .badge-red { background: #fee2e2; color: #991b1b; }
+        .badge-teal { background: #ccfbf1; color: #115e59; }
+        .badge-cyan { background: #cffafe; color: #155e75; }
+        .badge-gold { background: #fef9c3; color: #854d0e; }
+
+        .section-title { font-size: 2.1rem; font-weight: 900; margin: 60px 0 35px; text-align: left; border-bottom: 4px solid var(--k-cyan); display: inline-block; padding-bottom: 8px; color: var(--k-blue-deep); }
+        .section-sub { color: var(--k-gray); font-size: 1rem; margin: -25px 0 30px; max-width: 950px; }
+
+        .insight-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-bottom: 50px; }
+        .insight-card { background: var(--k-white); padding: 30px; border-radius: 22px; display: flex; gap: 20px; border-left: 6px solid var(--k-blue-ocean); box-shadow: 0 8px 20px rgba(8,47,73,0.04); }
+        .insight-card.warn { border-left-color: var(--k-orange); }
+        .insight-card.warn i { color: var(--k-orange); }
+        .insight-card.positive { border-left-color: var(--k-green); }
+        .insight-card.positive i { color: var(--k-green); }
+        .insight-card.teal { border-left-color: var(--k-teal); }
+        .insight-card.teal i { color: var(--k-teal); }
+        .insight-card.coral { border-left-color: var(--k-coral); }
+        .insight-card.coral i { color: var(--k-coral); }
+        .insight-card i { color: var(--k-blue-ocean); font-size: 1.2rem; flex-shrink: 0; margin-top: 3px; }
+        .insight-card h5 { margin: 0 0 10px; font-size: 1.1rem; color: var(--k-blue-deep); font-weight: 800; }
+        .insight-card p { margin: 0; font-size: 0.93rem; color: var(--k-gray); line-height: 1.65; }
+        .insight-card p strong { color: var(--k-blue-deep); }
+
+        .strategy-box { background: linear-gradient(135deg, var(--k-blue-deep) 0%, var(--k-blue-ocean) 100%); color: white; padding: 70px 55px; border-radius: 40px; margin-bottom: 60px; }
+        .strategy-box h3 { font-size: 1.9rem; margin: 0 0 8px; color: var(--k-aqua); }
+        .strategy-box .sub { color:#cbd5e1; margin: 0 0 40px; font-size: 1rem; }
+        .strat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+        .strat-item h6 { color: var(--k-aqua); font-size: 0.98rem; margin: 0 0 10px; text-transform: uppercase; font-weight: 800; letter-spacing: .5px; }
+        .strat-item h6.teal-accent { color: #5eead4; }
+        .strat-item h6.gold-accent { color: #fde047; }
+        .strat-item p { font-size: 0.92rem; opacity: 0.85; line-height: 1.6; margin: 0; }
+
+        .city-compare { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-bottom: 45px; }
+        .city-card { background: var(--k-white); border-radius: 22px; border: 1px solid var(--k-border); overflow: hidden; transition: 0.3s; }
+        .city-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(8,47,73,0.08); }
+        .city-card-header { padding: 24px; color: white; text-align: center; }
+        .city-card-header.bucaramanga { background: linear-gradient(135deg, #0c4a6e, #0ea5e9); }
+        .city-card-header.barranquilla { background: linear-gradient(135deg, #115e59, #14b8a6); }
+        .city-card-header.total { background: linear-gradient(135deg, #1e293b, #475569); }
+        .city-card-header h3 { margin: 0; font-size: 1.3rem; font-weight: 900; }
+        .city-card-header p { margin: 6px 0 0; font-size: 0.74rem; opacity: 0.85; text-transform: uppercase; letter-spacing: 2px; }
+        .city-card-body { padding: 18px 20px; }
+        .city-stat { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--k-border); font-size: 0.86rem; }
+        .city-stat:last-child { border-bottom: none; }
+        .city-stat span:first-child { color: var(--k-gray); font-weight: 600; }
+        .city-stat span:last-child { font-weight: 800; color: var(--k-blue-deep); }
+        .city-total { text-align: center; padding: 16px; background: #f0f9ff; font-size: 1.7rem; font-weight: 900; color: var(--k-blue-ocean); border-top: 2px solid var(--k-border); }
+        .city-total.teal-total { color: var(--k-teal); background:#f0fdfa; }
+        .city-total small { display: block; font-size: 0.7rem; color: var(--k-gray); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+
+        .spotlight { background: linear-gradient(135deg, #0c4a6e 0%, #0e7490 50%, #0d9488 100%); color: white; border-radius: 30px; padding: 50px 60px; margin-bottom: 45px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; box-shadow: 0 25px 50px rgba(12,74,110,0.25); }
+        .spotlight-stat { text-align: center; border-right:1px solid rgba(255,255,255,0.15); }
+        .spotlight-stat:last-child { border-right: none; }
+        .spotlight-stat h2 { font-size: 3.2rem; font-weight: 900; margin: 0; color: #ccfbf1; letter-spacing:-2px; }
+        .spotlight-stat p { font-size: 0.78rem; opacity: 0.9; text-transform: uppercase; letter-spacing: 2px; margin: 8px 0 0; }
+        .spotlight-stat small { font-size: 0.72rem; opacity: 0.7; display: block; margin-top: 6px; font-style: italic; }
+
+        .voice-box { background:white; padding: 38px; border-radius: 26px; border: 1px solid var(--k-border); margin-bottom: 38px; box-shadow: 0 8px 16px rgba(8,47,73,0.04); }
+        .voice-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 24px; }
+        .voice-col h6 { color: var(--k-blue-ocean); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1.5px; margin: 0 0 14px; border-bottom: 2px solid var(--k-border); padding-bottom: 10px; }
+        .word { display:inline-block; background:#f0f9ff; color: var(--k-blue-ocean); padding: 5px 11px; margin: 3px; border-radius: 20px; font-weight: 700; font-size: 0.8rem; }
+        .word.l1 { font-size: 1.1rem; background:#cffafe; color:#155e75; }
+        .word.l2 { font-size: 0.98rem; background:#e0f2fe; color:#075985; }
+        .word.l3 { font-size: 0.88rem; }
+        .word.neg { background:#fef3c7; color:#92400e; }
+
+        .quote-card { background: linear-gradient(135deg, #f0f9ff, #ecfeff); border-radius: 20px; padding: 22px 28px; border-left: 4px solid var(--k-cyan); margin-bottom: 14px; }
+        .quote-card p { margin: 0; color: var(--k-blue-deep); font-style: italic; font-size: 0.95rem; line-height: 1.55; }
+        .quote-card small { display: block; margin-top: 8px; color: var(--k-gray); font-weight: 700; font-size: 0.78rem; letter-spacing: 1px; text-transform: uppercase; }
+
+        .full-footer { background: linear-gradient(135deg, var(--k-blue-deep), var(--k-blue-ocean)); color: white; padding: 110px 0 90px; margin-top: 80px; width: 100vw; position: relative; left: 50%; right: 50%; margin-left: -50vw; margin-right: -50vw; }
+        .footer-content { max-width: 1300px; margin: auto; padding: 0 25px; text-align: center; }
+        .footer-logo { font-size: 3.2rem; font-weight: 900; color: white; margin-bottom: 18px; letter-spacing: -1px; }
+        .footer-tag { font-size:1.3rem; opacity:0.85; margin-bottom:60px; color:var(--k-aqua); }
+        .footer-services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin: 60px 0; }
+        .f-service i { font-size: 2.7rem; color: var(--k-aqua); margin-bottom: 22px; }
+        .f-service h4 { font-size: 1.4rem; margin-bottom: 12px; font-weight: 800; }
+        .f-service p { font-size: 0.96rem; opacity: 0.75; line-height: 1.6; }
+        .final-phrase { font-size: 1.4rem; font-weight: 400; font-style: italic; color: white; margin-top: 55px; max-width: 900px; margin-left: auto; margin-right: auto; line-height: 1.5; opacity: 0.9; }
+
+        @media (max-width: 1024px) {
+            .research-grid, .insight-grid, .strat-grid, .chart-split { grid-template-columns: 1fr; }
+            .city-compare, .chart-split-3, .table-wrapper, .table-wrapper-3, .voice-grid, .footer-services { grid-template-columns: 1fr; }
+            .spotlight { grid-template-columns: 1fr 1fr; }
+            .spotlight-stat { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 20px; }
+            .hero h1 { font-size: 3rem; }
+            .kpi-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero">
+    <div class="hero-content">
+        <h1>INNOVACIONES <span>DE MAR</span></h1>
+        <p>Atún Premium · Intelligence Report · Junio 2026</p>
+        <div class="badge"><i class="fas fa-fish" style="margin-right:8px;"></i> 295 Unidades · 40 Tickets · 204 Encuestas · 2 PriceSmart</div>
+        <div class="badge-pdv"><i class="fas fa-anchor" style="margin-right:8px;"></i> Bucaramanga (Floridablanca) + Barranquilla · 11 jornadas</div>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- INVESTIGACIÓN -->
+    <div class="research-grid">
+        <div class="res-item">
+            <i class="fas fa-water teal"></i>
+            <div>
+                <h4>Debut Sólido del Atún Premium en Dos Plazas Estratégicas</h4>
+                <p>El piloto de <strong>Innovaciones De Mar</strong> activó del <strong>12 al 22 de junio</strong> en PriceSmart Floridablanca (Bucaramanga) y PriceSmart Barranquilla, con <strong>295 unidades vendidas en 40 registros</strong> y una cobertura simétrica entre ciudades (52.5% vs 47.5%). El ticket promedio nacional se estabilizó en <strong>7.38 un/registro</strong>, indicador de un comportamiento de compra impulsiva con multipack consistente desde el día 2 de operación.</p>
+            </div>
+        </div>
+        <div class="res-item">
+            <i class="fas fa-balance-scale"></i>
+            <div>
+                <h4>Portafolio Equilibrado: HHI 0.334 — Casi Perfecto para un Trío de SKU</h4>
+                <p>Los tres SKUs muestran un equilibrio raro: <strong>Fajitas (35.6%)</strong>, <strong>Palomitas (33.2%)</strong> y <strong>Carnitas (31.2%)</strong> oscilan en una banda de apenas <strong>4.4 puntos porcentuales</strong>. Esto indica que el shopper de PriceSmart no tiene un "ganador" claro — los tres formatos compiten por igual y se complementan en el ticket. La estrategia de venta cruzada del kit completo es la clave para sostener el ticket por encima de 7 unidades.</p>
+            </div>
+        </div>
+        <div class="res-item">
+            <i class="fas fa-users gold"></i>
+            <div>
+                <h4>Equipo de 4 Asesoras con Modelo de Pareja por PDV</h4>
+                <p>Cobertura con dos asesoras por punto de venta: <strong>Silvia Rojas + Jenny Mancipe</strong> en Floridablanca; <strong>Yadina Villanueva + Daniela Calva</strong> en Barranquilla. El desempeño individual está concentrado en una banda estrecha (69–84 unidades por asesora), pero <strong>Daniela Calva lidera el ticket (7.89 un/registro)</strong> y <strong>Silvia Rojas lidera el volumen (84 un.)</strong>. La pareja Floridablanca produjo 12% más que la pareja Barranquilla.</p>
+            </div>
+        </div>
+        <div class="res-item">
+            <i class="fas fa-comments coral"></i>
+            <div>
+                <h4>72% del Shopper Pide Tamaños Familiares — Demanda Masiva e Inequívoca</h4>
+                <p>De 204 encuestas, <strong>147 (72.1%)</strong> identifican "tamaños familiares" como la innovación más deseada — el mensaje más claro de toda la campaña. Calidad (4.79/5) y ambiente (4.64/5) están muy bien evaluados, pero <strong>precio es la dimensión más cuestionada (4.40/5)</strong> y el reclamo recurrente en comentarios es <em>"deberían mejorar más cantidad un precio más justo"</em>. La fórmula está validada; el formato comercial debe rediseñarse.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SPOTLIGHT -->
+    <div class="spotlight">
+        <div class="spotlight-stat">
+            <h2>295</h2>
+            <p>Unidades Vendidas</p>
+            <small>40 tickets · 11 días</small>
+        </div>
+        <div class="spotlight-stat">
+            <h2>7.38</h2>
+            <p>Un/Ticket Nacional</p>
+            <small>Multipack consolidado</small>
+        </div>
+        <div class="spotlight-stat">
+            <h2>72%</h2>
+            <p>Pide Tamaño Familiar</p>
+            <small>147 de 204 encuestados</small>
+        </div>
+        <div class="spotlight-stat">
+            <h2>4.79</h2>
+            <p>Calidad Percibida /5</p>
+            <small>Top elogiado: "saludable, rico"</small>
+        </div>
+    </div>
+
+    <!-- KPIs PRINCIPALES -->
+    <h2 class="section-title">KPIs Estratégicos · Sell-Out + Voz del Cliente</h2>
+    <p class="section-sub">Indicadores consolidados de las 40 jornadas de venta y los 204 cuestionarios diligenciados en piso.</p>
+    <div class="kpi-row">
+        <div class="kpi-card">
+            <i class="fas fa-shopping-cart"></i>
+            <h3>295</h3>
+            <p>Unidades Totales</p>
+            <div class="kpi-reason">Carnitas 92 · Fajitas 105 · Palomitas 98. Sin SKU dominante: los tres comparten el mix dentro de un rango de 4.4 pp.</div>
+        </div>
+        <div class="kpi-card">
+            <i class="fas fa-receipt"></i>
+            <h3>40</h3>
+            <p>Registros de Venta</p>
+            <div class="kpi-reason">Bucaramanga 21 · Barranquilla 19. Promedio de 3.6 registros por jornada y 1.8 por asesora por día.</div>
+        </div>
+        <div class="kpi-card teal">
+            <i class="fas fa-cart-plus"></i>
+            <h3>7.38</h3>
+            <p>Un/Ticket Promedio</p>
+            <div class="kpi-reason">Daniela (Barranquilla) marca el techo con 7.89; Yadina cierra en 6.90. Diferencial &lt;1 unidad — equipo extraordinariamente uniforme.</div>
+        </div>
+    </div>
+    <div class="kpi-row">
+        <div class="kpi-card positive">
+            <i class="fas fa-clipboard-check"></i>
+            <h3>204</h3>
+            <p>Encuestas Diligenciadas</p>
+            <div class="kpi-reason">5.1 encuestas por ticket de venta — captura masiva de voz del cliente, base estadística amplia para decisiones de portafolio.</div>
+        </div>
+        <div class="kpi-card alert">
+            <i class="fas fa-tag"></i>
+            <h3>4.40<span style="font-size:1.5rem;">/5</span></h3>
+            <p>Score de Precio</p>
+            <div class="kpi-reason">Dimensión peor evaluada del cuestionario. Calidad 4.79, ambiente 4.64. Brecha clara entre valor percibido del producto y su punto de precio actual.</div>
+        </div>
+        <div class="kpi-card coral">
+            <i class="fas fa-bullhorn"></i>
+            <h3>72.1%</h3>
+            <p>Demanda Tamaño Familiar</p>
+            <div class="kpi-reason">147 menciones explícitas vs 28 veganos y 24 sabores nuevos. La oportunidad de innovación #1 está en el formato, no en sabor o receta.</div>
+        </div>
+    </div>
+
+    <!-- COMPARATIVO CIUDADES -->
+    <h2 class="section-title">Comparativo Plaza × Plaza</h2>
+    <div class="city-compare">
+        <div class="city-card">
+            <div class="city-card-header bucaramanga">
+                <h3><i class="fas fa-mountain"></i> Bucaramanga</h3>
+                <p>PriceSmart Floridablanca</p>
+            </div>
+            <div class="city-card-body">
+                <div class="city-stat"><span>Asesoras</span><span>2 (Silvia + Jenny)</span></div>
+                <div class="city-stat"><span>Tickets</span><span>21</span></div>
+                <div class="city-stat"><span>SKU Líder</span><span>Fajitas (67)</span></div>
+                <div class="city-stat"><span>Un/Ticket</span><span>7.38</span></div>
+                <div class="city-stat"><span>Encuestas</span><span>92</span></div>
+                <div class="city-stat"><span>Satisfacción</span><span>8.60 / 10</span></div>
+            </div>
+            <div class="city-total">155 <small>unidades · 52.5% nacional</small></div>
+        </div>
+        <div class="city-card">
+            <div class="city-card-header barranquilla">
+                <h3><i class="fas fa-water"></i> Barranquilla</h3>
+                <p>PriceSmart Barranquilla</p>
+            </div>
+            <div class="city-card-body">
+                <div class="city-stat"><span>Asesoras</span><span>2 (Daniela + Yadina)</span></div>
+                <div class="city-stat"><span>Tickets</span><span>19</span></div>
+                <div class="city-stat"><span>SKU Líder</span><span>Carnitas (52)</span></div>
+                <div class="city-stat"><span>Un/Ticket</span><span>7.37</span></div>
+                <div class="city-stat"><span>Encuestas</span><span>112</span></div>
+                <div class="city-stat"><span>Satisfacción</span><span>7.26 / 10</span></div>
+            </div>
+            <div class="city-total teal-total">140 <small>unidades · 47.5% nacional</small></div>
+        </div>
+        <div class="city-card">
+            <div class="city-card-header total">
+                <h3><i class="fas fa-chart-line"></i> Consolidado</h3>
+                <p>Nacional</p>
+            </div>
+            <div class="city-card-body">
+                <div class="city-stat"><span>Asesoras</span><span>4</span></div>
+                <div class="city-stat"><span>Tickets</span><span>40</span></div>
+                <div class="city-stat"><span>SKU Líder</span><span>Fajitas (105)</span></div>
+                <div class="city-stat"><span>Un/Ticket</span><span>7.38</span></div>
+                <div class="city-stat"><span>Encuestas</span><span>204</span></div>
+                <div class="city-stat"><span>Satisfacción</span><span>7.86 / 10</span></div>
+            </div>
+            <div class="city-total">295 <small>unidades · 100%</small></div>
+        </div>
+    </div>
+
+    <!-- DASHBOARD ANALÍTICO -->
+    <h2 class="section-title">Dashboard Analítico · Sell-Out</h2>
+
+    <div class="chart-box">
+        <h3 style="margin-top:0; font-size:1.35rem;">Distribución de Ventas por SKU — Consolidado Nacional</h3>
+        <p style="color:var(--k-gray); margin-top:5px; font-size:0.9rem;">Fajitas lidera por 7 unidades sobre Palomitas y 13 sobre Carnitas — el trío del atún funciona como portafolio paralelo, sin star single</p>
+        <div class="chart-container">
+            <canvas id="productChart"></canvas>
+        </div>
+    </div>
+
+    <div class="chart-split">
+        <div class="chart-box">
+            <h3 style="margin-top:0; font-size:1.25rem;">Share de Mercado por SKU</h3>
+            <p style="color:var(--k-gray); font-size:0.88rem; margin-top:5px;">Equilibrio extremo: HHI 0.334 (perfecto teórico para 3 SKU = 0.333)</p>
+            <div class="chart-container">
+                <canvas id="doughnutChart"></canvas>
+            </div>
+        </div>
+        <div class="chart-box">
+            <h3 style="margin-top:0; font-size:1.25rem;">Volumen por Ciudad</h3>
+            <p style="color:var(--k-gray); font-size:0.88rem; margin-top:5px;">Bucaramanga supera a Barranquilla por solo 15 unidades — paridad operativa total</p>
+            <div class="chart-container">
+                <canvas id="cityChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="chart-box">
+        <h3 style="margin-top:0; font-size:1.35rem;">SKU × Ciudad — Vista Apilada</h3>
+        <p style="color:var(--k-gray); font-size:0.9rem; margin-top:5px;">Bucaramanga concentra Fajitas (43.2% local); Barranquilla balancea Carnitas (37.1%) + Palomitas (35.7%). Perfiles de consumo distintos por plaza</p>
+        <div class="chart-container-tall">
+            <canvas id="stackedCityChart"></canvas>
+        </div>
+    </div>
+
+    <div class="chart-split">
+        <div class="chart-box">
+            <h3 style="margin-top:0; font-size:1.25rem;">Ticket Promedio por Asesora</h3>
+            <p style="color:var(--k-gray); font-size:0.88rem; margin-top:5px;">Daniela marca el benchmark con 7.89 un/registro</p>
+            <div class="chart-container">
+                <canvas id="ticketChart"></canvas>
+            </div>
+        </div>
+        <div class="chart-box">
+            <h3 style="margin-top:0; font-size:1.25rem;">Volumen por Asesora</h3>
+            <p style="color:var(--k-gray); font-size:0.88rem; margin-top:5px;">Brecha del 21% entre la asesora top (Silvia 84) y la base (Yadina 69)</p>
+            <div class="chart-container">
+                <canvas id="asesorChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="chart-box">
+        <h3 style="margin-top:0; font-size:1.35rem;">Evolución Diaria de Ventas — 11 Jornadas</h3>
+        <p style="color:var(--k-gray); font-size:0.9rem; margin-top:5px;">Pico el 19 jun (44 un) tras curva ascendente. Cierre del 22 jun cae a 13 un — última jornada con cobertura reducida (1 asesora por PDV)</p>
+        <div class="chart-container">
+            <canvas id="timelineChart"></canvas>
+        </div>
+    </div>
+
+    <div class="chart-box">
+        <h3 style="margin-top:0; font-size:1.35rem;">Mix de SKU por Asesora — 4 Especialistas</h3>
+        <p style="color:var(--k-gray); font-size:0.9rem; margin-top:5px;">Silvia y Jenny concentran Fajitas; Daniela y Yadina equilibran Carnitas y Palomitas. Refleja el perfil de su shopper local</p>
+        <div class="chart-container">
+            <canvas id="asesorMixChart"></canvas>
+        </div>
+    </div>
+
+    <!-- DASHBOARD ENCUESTAS -->
+    <h2 class="section-title">Dashboard Analítico · Voz del Cliente</h2>
+    <p class="section-sub">204 encuestados respondieron a 6 dimensiones cuantitativas y 3 abiertas. Permite cruzar satisfacción con desempeño de venta y prioridad de innovación.</p>
+
+    <div class="chart-split">
+        <div class="chart-box">
+            <h3 style="margin-top:0; font-size:1.25rem;">Scores Promedio del Cuestionario</h3>
+            <p style="color:var(--k-gray); font-size:0.88rem; margin-top:5px;">Calidad lidera; precio cierra abajo — la tensión más clara del informe</p>
+            <div class="chart-container">
+                <canvas id="surveyRadarChart"></canvas>
+            </div>
+        </div>
+        <div class="chart-box">
+            <h3 style="margin-top:0; font-size:1.25rem;">¿Qué Innovación Pide el Shopper?</h3>
+            <p style="color:var(--k-gray); font-size:0.88rem; margin-top:5px;">El tamaño familiar arrasa con 72.1% — diferencia 5.2× sobre la 2ª opción</p>
+            <div class="chart-container">
+                <canvas id="innovChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="chart-split">
+        <div class="chart-box">
+            <h3 style="margin-top:0; font-size:1.25rem;">Distribución de Satisfacción General (1–10)</h3>
+            <p style="color:var(--k-gray); font-size:0.88rem; margin-top:5px;">110 promotores absolutos (10/10) vs 65 calificaciones puntuales de 5/10 — patrón bimodal por asesora</p>
+            <div class="chart-container">
+                <canvas id="satDistChart"></canvas>
+            </div>
+        </div>
+        <div class="chart-box">
+            <h3 style="margin-top:0; font-size:1.25rem;">Satisfacción Promedio por Asesora</h3>
+            <p style="color:var(--k-gray); font-size:0.88rem; margin-top:5px;">Daniela 10.00 · Jenny 9.81 · Silvia 6.53 · Yadina 5.20 — alerta de inconsistencia en captura</p>
+            <div class="chart-container">
+                <canvas id="satAsesorChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- VOZ DEL CLIENTE -->
+    <h2 class="section-title">La Voz del Cliente · Análisis Cualitativo</h2>
+    <p class="section-sub">Frecuencia de términos en las 204 respuestas abiertas. Las palabras grandes son las más mencionadas. Permite identificar el branding implícito que el shopper construye sobre el producto.</p>
+
+    <div class="voice-box">
+        <div class="voice-grid">
+            <div class="voice-col">
+                <h6><i class="fas fa-heart" style="color:var(--k-coral)"></i> Cómo lo describe el shopper</h6>
+                <div>
+                    <span class="word l1">saludables (40)</span>
+                    <span class="word l1">rico (38)</span>
+                    <span class="word l1">buenos (38)</span>
+                    <span class="word l2">delicioso (20)</span>
+                    <span class="word l2">fresco (17)</span>
+                    <span class="word l2">atún (16)</span>
+                    <span class="word l3">sabroso (9)</span>
+                    <span class="word l3">premium (4)</span>
+                    <span class="word l3">innovador (7)</span>
+                    <span class="word l3">nutritivo (6)</span>
+                    <span class="word l3">calidad (6)</span>
+                    <span class="word l3">increíble (4)</span>
+                </div>
+                <p style="margin-top:18px; font-size:.85rem; color:var(--k-gray); line-height:1.6;">El branding implícito gira en tres ejes: <strong>salud</strong>, <strong>sabor</strong> y <strong>frescura</strong>. "100% atún" aparece reiteradamente — el atributo de pureza es el ganador.</p>
+            </div>
+            <div class="voice-col">
+                <h6><i class="fas fa-tools" style="color:var(--k-orange)"></i> Qué pide mejorar</h6>
+                <div>
+                    <span class="word l1 neg">precio (29)</span>
+                    <span class="word l1 neg">mejorar (26)</span>
+                    <span class="word l1 neg">cantidad (20)</span>
+                    <span class="word l2 neg">justo (13)</span>
+                    <span class="word l2 neg">gramaje (6)</span>
+                    <span class="word l2 neg">contenido (6)</span>
+                    <span class="word l3">fajitas (31)</span>
+                    <span class="word l3">carnitas (13)</span>
+                    <span class="word l3">palomitas (12)</span>
+                    <span class="word l3">libra (5)</span>
+                    <span class="word l3">unidad (6)</span>
+                </div>
+                <p style="margin-top:18px; font-size:.85rem; color:var(--k-gray); line-height:1.6;">El reclamo central es de <strong>valor por peso</strong>: piden más gramaje al mismo precio o reducción del precio unitario. Mensaje convergente entre los tres SKUs.</p>
+            </div>
+            <div class="voice-col">
+                <h6><i class="fas fa-lightbulb" style="color:var(--k-gold)"></i> Qué innovación quiere</h6>
+                <div>
+                    <span class="word l1" style="background:#ccfbf1;color:#115e59;">Tamaños familiares (147)</span>
+                    <span class="word l2">Opciones veganas (28)</span>
+                    <span class="word l2">Sabores nuevos (24)</span>
+                    <span class="word l3">Otras (5)</span>
+                </div>
+                <p style="margin-top:18px; font-size:.85rem; color:var(--k-gray); line-height:1.6;">72.1% concentra una sola petición: <strong>presentaciones de mayor tamaño</strong>. Ningún otro insight del informe llega a esta concentración. Es el norte de desarrollo de producto.</p>
+
+                <h6 style="margin-top:24px;"><i class="fas fa-quote-left" style="color:var(--k-cyan)"></i> Cita textual recurrente</h6>
+                <div class="quote-card" style="margin-top:10px;">
+                    <p>"Fajitas de atún muy delicioso pero deberían mejorar más cantidad un precio más justo"</p>
+                    <small>Mencionada 7 veces · Bucaramanga + Barranquilla</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TABLAS -->
+    <h2 class="section-title">Performance Detallado</h2>
+    <div class="table-wrapper">
+        <div class="table-container">
+            <h3><i class="fas fa-trophy"></i> SKU por Ciudad</h3>
+            <table class="table-data">
+                <thead>
+                    <tr><th>Ciudad</th><th>SKU</th><th>Unidades</th><th>% Local</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Bucaramanga</td><td>Fajitas de Atún</td><td>67</td><td><span class="badge-pill badge-cyan">43.2%</span></td></tr>
+                    <tr><td>Bucaramanga</td><td>Palomitas de Atún</td><td>48</td><td><span class="badge-pill badge-cyan">31.0%</span></td></tr>
+                    <tr><td>Bucaramanga</td><td>Carnitas de Atún</td><td>40</td><td><span class="badge-pill badge-cyan">25.8%</span></td></tr>
+                    <tr><td>Barranquilla</td><td>Carnitas de Atún</td><td>52</td><td><span class="badge-pill badge-teal">37.1%</span></td></tr>
+                    <tr><td>Barranquilla</td><td>Palomitas de Atún</td><td>50</td><td><span class="badge-pill badge-teal">35.7%</span></td></tr>
+                    <tr><td>Barranquilla</td><td>Fajitas de Atún</td><td>38</td><td><span class="badge-pill badge-teal">27.1%</span></td></tr>
+                    <tr><td style="font-weight:800">TOTAL</td><td style="font-weight:800">Fajitas (líder)</td><td style="font-weight:800">295</td><td><span class="badge-pill badge-blue">35.6%</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="table-container">
+            <h3><i class="fas fa-user-tie"></i> Ranking de Asesoras</h3>
+            <table class="table-data">
+                <thead>
+                    <tr><th>Asesora</th><th>Ciudad</th><th>Tkts</th><th>Un.</th><th>Un/Tkt</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Silvia Rojas</td><td><span class="badge-pill badge-cyan">Bucaramanga</span></td><td>11</td><td>84</td><td>7.64</td></tr>
+                    <tr><td>Jenny Mancipe</td><td><span class="badge-pill badge-cyan">Bucaramanga</span></td><td>10</td><td>71</td><td>7.10</td></tr>
+                    <tr><td>Daniela Calva</td><td><span class="badge-pill badge-teal">Barranquilla</span></td><td>9</td><td>71</td><td><strong>7.89 🥇</strong></td></tr>
+                    <tr><td>Yadina Villanueva</td><td><span class="badge-pill badge-teal">Barranquilla</span></td><td>10</td><td>69</td><td>6.90</td></tr>
+                    <tr><td style="font-weight:800">TOTAL</td><td>—</td><td>40</td><td>295</td><td>7.38</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="table-wrapper-3">
+        <div class="table-container">
+            <h3><i class="fas fa-calendar-day"></i> Evolución Diaria</h3>
+            <table class="table-data">
+                <thead><tr><th>Fecha</th><th>Un.</th><th>Tkts</th></tr></thead>
+                <tbody>
+                    <tr><td>12 Jun</td><td>3</td><td><span class="badge-pill badge-orange">Apertura</span></td></tr>
+                    <tr><td>13 Jun</td><td>28</td><td>4</td></tr>
+                    <tr><td>14 Jun</td><td>28</td><td>4</td></tr>
+                    <tr><td>15 Jun</td><td>34</td><td>4</td></tr>
+                    <tr><td>16 Jun</td><td>19</td><td>4</td></tr>
+                    <tr><td>17 Jun</td><td>35</td><td>4</td></tr>
+                    <tr><td>18 Jun</td><td>26</td><td>4</td></tr>
+                    <tr><td>19 Jun</td><td>44</td><td><span class="badge-pill badge-green">🥇 Pico</span></td></tr>
+                    <tr><td>20 Jun</td><td>39</td><td>4</td></tr>
+                    <tr><td>21 Jun</td><td>26</td><td>4</td></tr>
+                    <tr><td style="font-weight:800">22 Jun</td><td style="font-weight:800">13</td><td><span class="badge-pill badge-orange">Cierre</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="table-container">
+            <h3><i class="fas fa-poll"></i> Encuestas — Métricas</h3>
+            <table class="table-data">
+                <thead><tr><th>Dimensión</th><th>Escala</th><th>Score</th></tr></thead>
+                <tbody>
+                    <tr><td>Calidad</td><td>1–5</td><td><span class="badge-pill badge-green">4.79</span></td></tr>
+                    <tr><td>Recomendación</td><td>1–5</td><td><span class="badge-pill badge-green">4.72</span></td></tr>
+                    <tr><td>Ambiente</td><td>1–5</td><td><span class="badge-pill badge-green">4.64</span></td></tr>
+                    <tr><td>Precio</td><td>1–5</td><td><span class="badge-pill badge-orange">4.40</span></td></tr>
+                    <tr><td>Lealtad</td><td>1–5</td><td><span class="badge-pill badge-orange">3.94</span></td></tr>
+                    <tr><td>Satisfacción</td><td>1–10</td><td><span class="badge-pill badge-blue">7.86</span></td></tr>
+                    <tr><td>Promotores</td><td>9–10</td><td><span class="badge-pill badge-green">118 (57.8%)</span></td></tr>
+                    <tr><td>Detractores</td><td>≤6</td><td><span class="badge-pill badge-red">76 (37.3%)</span></td></tr>
+                    <tr><td style="font-weight:800">NPS Proxy</td><td style="font-weight:800">—</td><td><span class="badge-pill badge-blue"><strong>+20.5</strong></span></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="table-container">
+            <h3><i class="fas fa-rocket"></i> Innovación Solicitada</h3>
+            <table class="table-data">
+                <thead><tr><th>Petición</th><th>Menc.</th><th>% Total</th></tr></thead>
+                <tbody>
+                    <tr><td><strong style="color:var(--k-teal)">Tamaños familiares</strong></td><td><strong>147</strong></td><td><span class="badge-pill badge-teal"><strong>72.1%</strong></span></td></tr>
+                    <tr><td>Opciones veganas</td><td>28</td><td><span class="badge-pill badge-blue">13.7%</span></td></tr>
+                    <tr><td>Sabores nuevos</td><td>24</td><td><span class="badge-pill badge-blue">11.8%</span></td></tr>
+                    <tr><td>Otras</td><td>5</td><td><span class="badge-pill badge-cyan">2.5%</span></td></tr>
+                    <tr><td colspan="3" style="font-size:.82rem; font-style:italic; color:var(--k-gray); background:white;">El 72.1% es la concentración más alta de cualquier indicador del informe — supera incluso al SKU líder en mix de ventas.</td></tr>
+                    <tr><td style="font-weight:800">TOTAL</td><td style="font-weight:800">204</td><td><span class="badge-pill badge-blue"><strong>100%</strong></span></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- INSIGHTS -->
+    <h2 class="section-title">Insights Estratégicos</h2>
+    <div class="insight-grid">
+        <div class="insight-card teal">
+            <i class="fas fa-bullseye"></i>
+            <div>
+                <h5>El Tamaño Familiar es la Innovación #1 del Año</h5>
+                <p>147 de 204 encuestados (72.1%) piden explícitamente "tamaños familiares". Ningún otro insight del informe supera el 36%. El reclamo se repite cruzado con comentarios libres sobre <em>cantidad, gramaje, contenido, libra</em>. <strong>Validación cruzada:</strong> el comentario "<em>deberían mejorar más cantidad un precio más justo</em>" se repite 7 veces literal en encuestas independientes. Es una señal estadísticamente sólida.</p>
+            </div>
+        </div>
+        <div class="insight-card">
+            <i class="fas fa-balance-scale"></i>
+            <div>
+                <h5>Portafolio en Equilibrio Casi Perfecto (HHI 0.334)</h5>
+                <p>Los tres SKUs comparten el mix en una banda de 4.4 pp: Fajitas 35.6%, Palomitas 33.2%, Carnitas 31.2%. El índice HHI 0.334 está a 0.001 del equilibrio perfecto teórico para un trío. <strong>Implicación táctica:</strong> ningún SKU es prescindible. La canasta funciona como combo paralelo y la estrategia de venta debe presentar siempre los tres en degustación, nunca priorizar uno.</p>
+            </div>
+        </div>
+        <div class="insight-card warn">
+            <i class="fas fa-tag"></i>
+            <div>
+                <h5>El Precio es la Única Métrica Bajo el 4.5 — Brecha vs. Calidad</h5>
+                <p>Calidad obtiene 4.79/5 (el mejor score) y precio 4.40/5 — una brecha de 0.39 puntos que indica que el shopper valora el producto por encima de lo que paga. La tensión es operativa: 110 personas dan 10/10 en satisfacción general pero al detallar dimensiones penalizan el precio. <strong>Validación:</strong> 29 menciones libres del término "precio" en comentarios de mejora vs 0 menciones críticas de calidad.</p>
+            </div>
+        </div>
+        <div class="insight-card positive">
+            <i class="fas fa-medal"></i>
+            <div>
+                <h5>Daniela Calva: Top Performer en Eficiencia de Ticket</h5>
+                <p>Con 9 registros y 71 unidades, Daniela cierra <strong>7.89 un/registro</strong> — el mejor ticket del equipo. Lo hace en Barranquilla, plaza con un shopper más diversificado (Carnitas 37%, Palomitas 36%). Su mix logra colocar los tres SKUs en casi todos los registros. <strong>Validación:</strong> es además la única asesora con 48 encuestas, todas calificadas 10/10 — coherencia entre desempeño comercial y experiencia del shopper.</p>
+            </div>
+        </div>
+        <div class="insight-card">
+            <i class="fas fa-map-marked-alt"></i>
+            <div>
+                <h5>Dos Perfiles Distintos de Shopper Atún por Ciudad</h5>
+                <p><strong>Bucaramanga</strong> tiene un perfil concentrado en Fajitas (43.2% local) — el shopper santandereano prioriza el formato listo-para-pan/tortilla. <strong>Barranquilla</strong> es equilibrada: Carnitas (37.1%) y Palomitas (35.7%) lideran — el costeño prefiere los formatos versátiles para arroz/picadas. <strong>Implicación:</strong> el merchandising y la activación deben adaptar el SKU de "hero" según ciudad, no estandarizar nacionalmente.</p>
+            </div>
+        </div>
+        <div class="insight-card coral">
+            <i class="fas fa-chart-line"></i>
+            <div>
+                <h5>Pico el 19 de Junio (44 un) — Patrón Viernes Confirmado</h5>
+                <p>La curva de ventas crece progresivamente hasta el viernes 19 jun (44 un), con un segundo escalón el sábado 20 (39 un). El cierre del domingo 22 cae a 13 un — última jornada con cobertura de 1 sola asesora por PDV. <strong>Validación:</strong> Promedio fin de semana (vie–sáb) = 41.5 un/día vs miércoles-jueves = 26 un/día. Diferencia de 60% impulsada por afluencia natural de PriceSmart.</p>
+            </div>
+        </div>
+        <div class="insight-card warn">
+            <i class="fas fa-exclamation-circle"></i>
+            <div>
+                <h5>Alerta de Captura: Patrones Bimodales en Encuestas por Asesora</h5>
+                <p>La distribución de satisfacción es bimodal: <strong>110 personas dan 10/10</strong> (54%) y <strong>65 dan exactamente 5/10</strong> (32%). Por asesora: Daniela 100% en 10, Jenny 97% en 10, mientras Yadina concentra 60 respuestas en 5/10 y Silvia distribuye entre 1–9. Esto sugiere protocolos de captura no homogéneos. <strong>Acción:</strong> auditar la mecánica de aplicación del cuestionario antes de tomar decisiones sobre la base bruta.</p>
+            </div>
+        </div>
+        <div class="insight-card positive">
+            <i class="fas fa-thumbs-up"></i>
+            <div>
+                <h5>Branding Implícito: "Saludable + Rico + Fresco"</h5>
+                <p>El análisis de las 204 descripciones libres revela tres atributos consistentes: <strong>saludable (40), rico (38), fresco (17)</strong>, reforzados por menciones repetidas a "100% atún" y "nutrición". <strong>Implicación de marketing:</strong> la propuesta de valor ya está formulada por los consumidores. La comunicación debe amplificar estos tres ejes (no inventar otros) y aprovechar el atributo "100% atún" como diferenciador racional en el empaque y POP.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- RECOMENDACIONES -->
+    <h2 class="section-title">Recomendaciones Tácticas · Q3 2026</h2>
+    <div class="strategy-box">
+        <h3><i class="fas fa-rocket"></i> Roadmap de 10 Acciones Prioritarias</h3>
+        <p class="sub">Iniciativas accionables, ordenadas por impacto esperado sobre ticket, mix y voz del cliente.</p>
+        <div class="strat-grid">
+            <div class="strat-item">
+                <h6 class="teal-accent"><i class="fas fa-box-open"></i> 1. Lanzar SKU Familiar (Top Prioridad)</h6>
+                <p>Desarrollar presentación familiar (≥500 g o pack ahorro) para los 3 SKUs. Demanda explícita del 72.1% del shopper.</p>
+            </div>
+            <div class="strat-item">
+                <h6><i class="fas fa-tags"></i> 2. Reposicionar Precio por Gramo</h6>
+                <p>Comunicar "precio por 100g" en el POP. Cierra la brecha calidad-precio (4.79 vs 4.40) sin tocar el PVP.</p>
+            </div>
+            <div class="strat-item">
+                <h6><i class="fas fa-utensils"></i> 3. Estandarizar el "Combo Trío" en Degustación</h6>
+                <p>Presentar siempre los 3 SKU juntos. El portafolio funciona como conjunto (HHI 0.334) — no hay producto secundario.</p>
+            </div>
+            <div class="strat-item">
+                <h6><i class="fas fa-map-pin"></i> 4. Adaptar SKU "Hero" por Ciudad</h6>
+                <p>Bucaramanga → Fajitas como ancla (43% local). Barranquilla → rotar Carnitas + Palomitas como duo principal.</p>
+            </div>
+            <div class="strat-item">
+                <h6 class="gold-accent"><i class="fas fa-calendar-check"></i> 5. Reforzar Cobertura Viernes-Sábado</h6>
+                <p>Pico vie 19 jun = 44 un; sáb 20 = 39 un. Garantizar las dos asesoras presentes todos los fines de semana, sin excepción.</p>
+            </div>
+            <div class="strat-item">
+                <h6><i class="fas fa-clipboard-list"></i> 6. Auditar Protocolo de Encuestas</h6>
+                <p>Distribución bimodal por asesora (Daniela 100%/10 vs Yadina 94%/5). Estandarizar guion y entrega del cuestionario.</p>
+            </div>
+            <div class="strat-item">
+                <h6><i class="fas fa-medal"></i> 7. Replicar Modelo Daniela como Estándar</h6>
+                <p>7.89 un/tkt + 100% satisfacción. Documentar su pitch de venta cruzada y capacitar al resto del equipo con su metodología.</p>
+            </div>
+            <div class="strat-item">
+                <h6><i class="fas fa-leaf"></i> 8. Pilotar Línea Vegana (Backlog)</h6>
+                <p>13.7% del shopper la pide (28 menciones). Mantener en el roadmap de innovación 2027, no prioritario en Q3.</p>
+            </div>
+            <div class="strat-item">
+                <h6 class="teal-accent"><i class="fas fa-bullhorn"></i> 9. Comunicar "100% Atún" en POP</h6>
+                <p>Atributo más mencionado en branding implícito. Imprimirlo grande en empaque + tarjeta de degustación + redes locales.</p>
+            </div>
+            <div class="strat-item">
+                <h6><i class="fas fa-expand-arrows-alt"></i> 10. Escalar a 3ª y 4ª Plaza con el Mismo Modelo</h6>
+                <p>Resultado consistente entre Floridablanca y Barranquilla (paridad de ticket 7.38 vs 7.37) valida la mecánica. Próximo PriceSmart con pareja de asesoras desde día 1.</p>
+            </div>
+        </div>
+    </div>
+
+</div><!-- /container -->
+
+<footer class="full-footer">
+    <div class="footer-content">
+        <div class="footer-logo">Komercial C&C</div>
+        <p class="footer-tag">Donde la voz del cliente se vuelve estrategia.</p>
+        <div class="footer-services">
+            <div class="f-service">
+                <i class="fas fa-chart-line"></i>
+                <h4>Analytics & Sell-Out</h4>
+                <p>Cruzamos ventas, tickets y encuestas en tiempo real para convertir cada jornada en decisiones de portafolio.</p>
+            </div>
+            <div class="f-service">
+                <i class="fas fa-comments"></i>
+                <h4>Voz del Cliente</h4>
+                <p>Cuestionarios capturados en piso, NLP sobre respuestas abiertas y priorización de innovación basada en demanda real.</p>
+            </div>
+            <div class="f-service">
+                <i class="fas fa-rocket"></i>
+                <h4>Trade Marketing</h4>
+                <p>Diseñamos experiencias sensoriales en PDV que rompen la barrera del precio y conectan la marca con el comprador.</p>
+            </div>
+        </div>
+        <div class="final-phrase">"Cuando 147 de 204 shoppers piden lo mismo, no es una idea — es el próximo lanzamiento."</div>
+        <p style="margin-top:70px; font-size:0.82rem; opacity:0.5; letter-spacing:3px; font-weight:800;">INNOVACIONES DE MAR · JUNIO 2026 · 2 PLAZAS · 4 ASESORAS · 295 UNIDADES · 204 ENCUESTAS</p>
+    </div>
+</footer>
+
+<script>
+Chart.register(ChartDataLabels);
+Chart.defaults.color = '#475569';
+Chart.defaults.font.family = 'Plus Jakarta Sans';
+
+const skuLabels = ['Fajitas de Atún', 'Palomitas de Atún', 'Carnitas de Atún'];
+const skuData   = [105, 98, 92];
+const skuColors = ['#0c4a6e','#0e7490','#14b8a6'];
+
+// 1. SKU bar
+new Chart(document.getElementById('productChart'), {
+    type: 'bar',
+    data: {
+        labels: skuLabels,
+        datasets: [{
+            label: 'Unidades Vendidas',
+            data: skuData,
+            backgroundColor: skuColors,
+            borderRadius: 14, borderWidth: 0
+        }]
+    },
+    options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+            datalabels: { anchor:'end', align:'top', font:{weight:'bold',size:14}, color:'#0a1f33', formatter: v => v+' un.' },
+            legend: { display: false }
+        },
+        scales: {
+            y: { beginAtZero:true, grid:{color:'#e0f2fe'}, border:{display:false} },
+            x: { grid:{display:false}, ticks:{font:{size:12,weight:'700'}} }
+        }
+    }
+});
+
+// 2. Doughnut share
+new Chart(document.getElementById('doughnutChart'), {
+    type: 'doughnut',
+    data: {
+        labels: ['Fajitas','Palomitas','Carnitas'],
+        datasets: [{ data:[35.6, 33.2, 31.2], backgroundColor: skuColors, hoverOffset:25, borderWidth:0 }]
+    },
+    options: {
+        responsive:true, maintainAspectRatio:false, cutout:'62%',
+        plugins: {
+            legend:{ position:'bottom', labels:{padding:14, font:{weight:'bold',size:12}, boxWidth:14, boxHeight:14} },
+            datalabels:{ color:'#fff', font:{weight:'bold',size:13}, formatter: v=>v+'%' }
+        }
+    }
+});
+
+// 3. City
+new Chart(document.getElementById('cityChart'), {
+    type: 'bar',
+    data: {
+        labels:['Bucaramanga','Barranquilla'],
+        datasets:[{ label:'Unidades', data:[155,140], backgroundColor:['#0c4a6e','#14b8a6'], borderRadius:14 }]
+    },
+    options: {
+        responsive:true, maintainAspectRatio:false,
+        plugins: {
+            datalabels:{ anchor:'end', align:'top', font:{weight:'bold',size:14}, color:'#0a1f33', formatter:v=>v+' un.' },
+            legend:{ display:false }
+        },
+        scales: {
+            y:{ beginAtZero:true, grid:{color:'#e0f2fe'}, border:{display:false} },
+            x:{ grid:{display:false}, ticks:{font:{size:13,weight:'800'}} }
+        }
+    }
+});
+
+// 4. Stacked SKU x City
+new Chart(document.getElementById('stackedCityChart'), {
+    type:'bar',
+    data:{
+        labels:['Bucaramanga (Floridablanca)','Barranquilla'],
+        datasets:[
+            { label:'Carnitas de Atún', data:[40, 52], backgroundColor:'#14b8a6' },
+            { label:'Fajitas de Atún', data:[67, 38], backgroundColor:'#0c4a6e' },
+            { label:'Palomitas de Atún', data:[48, 50], backgroundColor:'#0e7490' }
+        ]
+    },
+    options:{
+        responsive:true, maintainAspectRatio:false,
+        plugins:{
+            datalabels:{ color:'#fff', font:{weight:'bold',size:12}, formatter:v=>v },
+            legend:{ position:'bottom', labels:{padding:20,font:{weight:'bold',size:12}} }
+        },
+        scales:{
+            x:{ stacked:true, grid:{display:false}, ticks:{font:{size:13,weight:'800'}} },
+            y:{ stacked:true, beginAtZero:true, grid:{color:'#e0f2fe'}, border:{display:false} }
+        }
+    }
+});
+
+// 5. Ticket promedio por asesora
+new Chart(document.getElementById('ticketChart'), {
+    type:'bar',
+    data:{
+        labels:['Daniela\nCalva','Silvia\nRojas','Jenny\nMancipe','Yadina\nVillanueva'],
+        datasets:[{
+            label:'Un/Ticket',
+            data:[7.89, 7.64, 7.10, 6.90],
+            backgroundColor:['#14b8a6','#0284c7','#0e7490','#0c4a6e'],
+            borderRadius:12
+        }]
+    },
+    options:{
+        responsive:true, maintainAspectRatio:false,
+        plugins:{
+            datalabels:{ anchor:'end', align:'top', font:{weight:'bold',size:14}, color:'#0a1f33', formatter:v=>v.toFixed(2) },
+            legend:{ display:false }
+        },
+        scales:{
+            y:{ beginAtZero:true, grid:{color:'#e0f2fe'}, border:{display:false}, max:9 },
+            x:{ grid:{display:false}, ticks:{font:{size:11,weight:'800'}} }
+        }
+    }
+});
+
+// 6. Volumen por asesora
+new Chart(document.getElementById('asesorChart'), {
+    type:'bar',
+    data:{
+        labels:['Silvia\nRojas','Jenny\nMancipe','Daniela\nCalva','Yadina\nVillanueva'],
+        datasets:[{
+            label:'Unidades',
+            data:[84, 71, 71, 69],
+            backgroundColor:['#0284c7','#0e7490','#14b8a6','#0c4a6e'],
+            borderRadius:12
+        }]
+    },
+    options:{
+        responsive:true, maintainAspectRatio:false,
+        plugins:{
+            datalabels:{ anchor:'end', align:'top', font:{weight:'bold',size:14}, color:'#0a1f33', formatter:v=>v+' un.' },
+            legend:{ display:false }
+        },
+        scales:{
+            y:{ beginAtZero:true, grid:{color:'#e0f2fe'}, border:{display:false} },
+            x:{ grid:{display:false}, ticks:{font:{size:11,weight:'800'}} }
+        }
+    }
+});
+
+// 7. Línea temporal
+new Chart(document.getElementById('timelineChart'), {
+    type:'line',
+    data:{
+        labels:['12 Jun','13 Jun','14 Jun','15 Jun','16 Jun','17 Jun','18 Jun','19 Jun','20 Jun','21 Jun','22 Jun'],
+        datasets:[{
+            label:'Unidades / día',
+            data:[3, 28, 28, 34, 19, 35, 26, 44, 39, 26, 13],
+            backgroundColor:'rgba(6,182,212,0.12)',
+            borderColor:'#0e7490',
+            borderWidth:3,
+            tension:0.35,
+            fill:true,
+            pointRadius:6,
+            pointBackgroundColor:'#14b8a6',
+            pointBorderColor:'#fff',
+            pointBorderWidth:2
+        }]
+    },
+    options:{
+        responsive:true, maintainAspectRatio:false,
+        plugins:{
+            datalabels:{ anchor:'end', align:'top', font:{weight:'bold',size:11}, color:'#0c4a6e', formatter:v=>v },
+            legend:{ display:false }
+        },
+        scales:{
+            y:{ beginAtZero:true, grid:{color:'#e0f2fe'}, border:{display:false} },
+            x:{ grid:{display:false}, ticks:{font:{size:11,weight:'700'}} }
+        }
+    }
+});
+
+// 8. Mix SKU por asesora
+new Chart(document.getElementById('asesorMixChart'), {
+    type:'bar',
+    data:{
+        labels:['Silvia Rojas\n(Bucaramanga)','Jenny Mancipe\n(Bucaramanga)','Daniela Calva\n(Barranquilla)','Yadina Villanueva\n(Barranquilla)'],
+        datasets:[
+            { label:'Carnitas', data:[20,20,27,25], backgroundColor:'#14b8a6' },
+            { label:'Fajitas',  data:[32,35,17,21], backgroundColor:'#0c4a6e' },
+            { label:'Palomitas',data:[32,16,27,23], backgroundColor:'#0e7490' }
+        ]
+    },
+    options:{
+        responsive:true, maintainAspectRatio:false,
+        plugins:{
+            datalabels:{ color:'#fff', font:{weight:'bold',size:11}, formatter:v=>v },
+            legend:{ position:'bottom', labels:{padding:15,font:{weight:'700',size:11},boxWidth:12,boxHeight:12} }
+        },
+        scales:{
+            x:{ stacked:true, grid:{display:false}, ticks:{font:{size:10,weight:'700'}} },
+            y:{ stacked:true, beginAtZero:true, grid:{color:'#e0f2fe'}, border:{display:false} }
+        }
+    }
+});
+
+// 9. Survey radar
+new Chart(document.getElementById('surveyRadarChart'), {
+    type:'radar',
+    data:{
+        labels:['Calidad','Recomendar','Ambiente','Precio','Lealtad'],
+        datasets:[{
+            label:'Score promedio (1–5)',
+            data:[4.79, 4.72, 4.64, 4.40, 3.94],
+            backgroundColor:'rgba(14,116,144,0.25)',
+            borderColor:'#0e7490',
+            borderWidth:3,
+            pointBackgroundColor:'#14b8a6',
+            pointBorderColor:'#fff',
+            pointBorderWidth:2,
+            pointRadius:6
+        }]
+    },
+    options:{
+        responsive:true, maintainAspectRatio:false,
+        plugins:{
+            datalabels:{ anchor:'end', align:'top', font:{weight:'bold',size:13}, color:'#0c4a6e', formatter:v=>v.toFixed(2) },
+            legend:{ display:false }
+        },
+        scales:{
+            r:{ beginAtZero:true, max:5, ticks:{stepSize:1, font:{size:10}}, pointLabels:{font:{size:12,weight:'800'},color:'#0a1f33'}, grid:{color:'#e0f2fe'}, angleLines:{color:'#e0f2fe'} }
+        }
+    }
+});
+
+// 10. Innovation request donut
+new Chart(document.getElementById('innovChart'), {
+    type:'doughnut',
+    data:{
+        labels:['Tamaños familiares','Opciones veganas','Sabores nuevos','Otras'],
+        datasets:[{
+            data:[147,28,24,5],
+            backgroundColor:['#14b8a6','#0c4a6e','#0e7490','#94a3b8'],
+            hoverOffset:25,
+            borderWidth:0
+        }]
+    },
+    options:{
+        responsive:true, maintainAspectRatio:false, cutout:'58%',
+        plugins:{
+            legend:{ position:'bottom', labels:{padding:14, font:{weight:'bold',size:11}, boxWidth:14, boxHeight:14} },
+            datalabels:{ color:'#fff', font:{weight:'bold',size:12}, formatter:(v, ctx)=>{
+                const total = ctx.chart.data.datasets[0].data.reduce((a,b)=>a+b,0);
+                return (100*v/total).toFixed(1)+'%';
+            } }
+        }
+    }
+});
+
+// 11. Distribución de satisfacción
+new Chart(document.getElementById('satDistChart'), {
+    type:'bar',
+    data:{
+        labels:['1','2','3','4','5','6','7','8','9','10'],
+        datasets:[{
+            label:'Encuestas',
+            data:[3,3,3,1,65,1,1,9,8,110],
+            backgroundColor:['#fb7185','#fb7185','#fb7185','#fb7185','#f59e0b','#f59e0b','#facc15','#facc15','#10b981','#10b981'],
+            borderRadius:10
+        }]
+    },
+    options:{
+        responsive:true, maintainAspectRatio:false,
+        plugins:{
+            datalabels:{ anchor:'end', align:'top', font:{weight:'bold',size:12}, color:'#0a1f33', formatter:v=>v },
+            legend:{ display:false }
+        },
+        scales:{
+            y:{ beginAtZero:true, grid:{color:'#e0f2fe'}, border:{display:false} },
+            x:{ grid:{display:false}, ticks:{font:{size:11,weight:'800'}} }
+        }
+    }
+});
+
+// 12. Satisfacción promedio por asesora
+new Chart(document.getElementById('satAsesorChart'), {
+    type:'bar',
+    data:{
+        labels:['Daniela\nCalva','Jenny\nMancipe','Silvia\nRojas','Yadina\nVillanueva'],
+        datasets:[{
+            label:'Satisfacción avg (1–10)',
+            data:[10.00, 9.81, 6.53, 5.20],
+            backgroundColor:['#10b981','#14b8a6','#f59e0b','#fb7185'],
+            borderRadius:12
+        }]
+    },
+    options:{
+        responsive:true, maintainAspectRatio:false, indexAxis:'y',
+        plugins:{
+            datalabels:{ anchor:'end', align:'right', font:{weight:'bold',size:13}, color:'#0a1f33', formatter:v=>v.toFixed(2) },
+            legend:{ display:false }
+        },
+        scales:{
+            x:{ beginAtZero:true, max:10, grid:{color:'#e0f2fe'}, border:{display:false} },
+            y:{ grid:{display:false}, ticks:{font:{size:11,weight:'800'}} }
+        }
+    }
+});
+</script>
+</body>
+</html>
